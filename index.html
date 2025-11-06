@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capitec Bank - Online Banking</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --capitec-blue: #0066cc;
+            --capitec-dark: #004a99;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+        }
+        
+        .logo-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--capitec-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .balance-card {
+            background: linear-gradient(135deg, var(--capitec-blue) 0%, var(--capitec-dark) 100%);
+            border-radius: 20px;
+            color: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .action-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 30px;
+        }
+        
+        .icon-send {
+            background: #e3f2fd;
+            color: var(--capitec-blue);
+        }
+        
+        .icon-history {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+        
+        .transaction-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .transaction-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .credit-icon {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+        
+        .debit-icon {
+            background: #ffebee;
+            color: #f44336;
+        }
+        
+        .btn-capitec {
+            background: var(--capitec-blue);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-capitec:hover {
+            background: var(--capitec-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,102,204,0.3);
+        }
+        
+        .dashboard {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: var(--capitec-blue);
+            color: white;
+            padding: 20px;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .demo-info {
+            background: #f8f9fa;
+            border-left: 4px solid var(--capitec-blue);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-card">
+            <div class="logo-circle">
+                <i class="fas fa-credit-card fa-2x text-white"></i>
+            </div>
+            <h2 class="text-center mb-2">Capitec Bank</h2>
+            <p class="text-center text-muted mb-4">Secure Online Banking</p>
+            
+            <div class="mb-3">
+                <label class="form-label fw-bold">Account Number</label>
+                <input type="text" id="accountNumber" class="form-control form-control-lg" placeholder="Enter account number">
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label fw-bold">PIN</label>
+                <input type="password" id="pin" class="form-control form-control-lg" placeholder="Enter PIN" maxlength="4">
+            </div>
+            
+            <div id="loginError" class="alert alert-danger d-none" role="alert"></div>
+            
+            <button id="loginBtn" class="btn btn-capitec w-100 mb-3">
+                <i class="fas fa-sign-in-alt me-2"></i>Sign In
+            </button>
+            
+            <div class="demo-info">
+                <p class="mb-1 small"><strong>Demo Credentials:</strong></p>
+                <p class="mb-1 small">Account: 1234567890</p>
+                <p class="mb-0 small">PIN: 1234</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" class="d-none">
+        <div class="header">
+            <div class="container-fluid">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-credit-card fa-2x me-3"></i>
+                        <div>
+                            <h4 class="mb-0">Capitec Bank</h4>
+                            <small id="welcomeText">Welcome back</small>
+                        </div>
+                    </div>
+                    <button id="logoutBtn" class="btn btn-light">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- Home View -->
+            <div id="homeView">
+                <div class="balance-card">
+                    <p class="mb-2 opacity-75">Available Balance</p>
+                    <div class="d-flex align-items-center">
+                        <h1 class="mb-0 me-3" id="balanceDisplay">R 15,430.50</h1>
+                        <button id="toggleBalance" class="btn btn-link text-white">
+                            <i class="fas fa-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                    <hr class="border-white opacity-25 my-3">
+                    <p class="mb-0 small opacity-75">Account: <span id="accountDisplay"></span></p>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="action-card" onclick="showView('sendView')">
+                            <div class="action-icon icon-send">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <h5 class="mb-0">Send Money</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="action-card" onclick="showView('historyView')">
+                            <div class="action-icon icon-history">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <h5 class="mb-0">Transaction History</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h4 class="mb-4">Recent Transactions</h4>
+                    <div id="recentTransactions"></div>
+                </div>
+            </div>
+
+            <!-- Send Money View -->
+            <div id="sendView" class="d-none">
+                <div class="content-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="mb-0">Send Money</h3>
+                        <button class="btn btn-outline-secondary" onclick="showView('homeView')">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+
+                    <div id="successMessage" class="success-message d-none">
+                        <div class="text-center">
+                            <i class="fas fa-check-circle fa-3x mb-3"></i>
+                            <h4>Transfer Successful!</h4>
+                            <p>Your money has been sent</p>
+                        </div>
+                    </div>
+
+                    <div id="transferForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Recipient Account/Phone</label>
+                            <input type="text" id="recipient" class="form-control form-control-lg" placeholder="Enter account or phone number">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Amount</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text">R</span>
+                                <input type="number" id="amount" class="form-control" placeholder="0.00" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Description</label>
+                            <input type="text" id="description" class="form-control form-control-lg" placeholder="What's this for?">
+                        </div>
+
+                        <div id="transferError" class="alert alert-danger d-none"></div>
+
+                        <button id="sendMoneyBtn" class="btn btn-capitec w-100">
+                            <i class="fas fa-paper-plane me-2"></i>Send Money
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction History View -->
+            <div id="historyView" class="d-none">
+                <div class="content-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="mb-0">Transaction History</h3>
+                        <button class="btn btn-outline-secondary" onclick="showView('homeView')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                    </div>
+                    <div id="allTransactions"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mock API Data
+        const mockAPI = {
+            users: [
+                {
+                    id: 1,
+                    name: 'John Doe',
+                    accountNumber: '1234567890',
+                    idNumber: '9001015800080',
+                    balance: 15430.50,
+                    pin: '1234'
+                }
+            ],
+            transactions: [
+                { id: 1, type: 'credit', amount: 5000, description: 'Salary Deposit', date: '2024-11-01' },
+                { id: 2, type: 'debit', amount: 350, description: 'Groceries - Checkers', date: '2024-11-02' },
+                { id: 3, type: 'debit', amount: 120, description: 'Electricity Bill', date: '2024-11-03' },
+                { id: 4, type: 'credit', amount: 500, description: 'Transfer from Friend', date: '2024-11-04' },
+                { id: 5, type: 'debit', amount: 200, description: 'Woolworths Shopping', date: '2024-11-05' },
+                { id: 6, type: 'debit', amount: 80, description: 'Petrol - Engen', date: '2024-11-05' }
+            ]
+        };
+
+        let currentUser = null;
+        let showBalance = true;
+
+        // Login functionality
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            const accountNumber = document.getElementById('accountNumber').value;
+            const pin = document.getElementById('pin').value;
+            const errorDiv = document.getElementById('loginError');
+
+            const user = mockAPI.users.find(u => u.accountNumber === accountNumber && u.pin === pin);
+
+            if (user) {
+                currentUser = user;
+                errorDiv.classList.add('d-none');
+                document.getElementById('loginScreen').classList.add('d-none');
+                document.getElementById('dashboardScreen').classList.remove('d-none');
+                initializeDashboard();
+            } else {
+                errorDiv.textContent = 'Invalid account number or PIN';
+                errorDiv.classList.remove('d-none');
+            }
+        });
+
+        // Initialize dashboard
+        function initializeDashboard() {
+            document.getElementById('welcomeText').textContent = `Welcome, ${currentUser.name}`;
+            document.getElementById('accountDisplay').textContent = currentUser.accountNumber;
+            updateBalance();
+            renderRecentTransactions();
+            renderAllTransactions();
+        }
+
+        // Update balance display
+        function updateBalance() {
+            const balanceEl = document.getElementById('balanceDisplay');
+            if (showBalance) {
+                balanceEl.textContent = `R ${currentUser.balance.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+            } else {
+                balanceEl.textContent = 'R •••••';
+            }
+        }
+
+        // Toggle balance visibility
+        document.getElementById('toggleBalance').addEventListener('click', () => {
+            showBalance = !showBalance;
+            document.getElementById('eyeIcon').className = showBalance ? 'fas fa-eye' : 'fas fa-eye-slash';
+            updateBalance();
+        });
+
+        // Render recent transactions
+        function renderRecentTransactions() {
+            const container = document.getElementById('recentTransactions');
+            const recentTxns = mockAPI.transactions.slice(0, 5);
+            
+            container.innerHTML = recentTxns.map(txn => `
+                <div class="transaction-item">
+                    <div class="d-flex align-items-center">
+                        <div class="transaction-icon ${txn.type === 'credit' ? 'credit-icon' : 'debit-icon'}">
+                            <i class="fas fa-arrow-${txn.type === 'credit' ? 'down' : 'up'}"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">${txn.description}</div>
+                            <small class="text-muted">${txn.date}</small>
+                        </div>
+                    </div>
+                    <div class="fw-bold ${txn.type === 'credit' ? 'text-success' : 'text-danger'}">
+                        ${txn.type === 'credit' ? '+' : '-'}R ${txn.amount.toFixed(2)}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render all transactions
+        function renderAllTransactions() {
+            const container = document.getElementById('allTransactions');
+            
+            container.innerHTML = mockAPI.transactions.map(txn => `
+                <div class="transaction-item mb-3">
+                    <div class="d-flex align-items-center">
+                        <div class="transaction-icon ${txn.type === 'credit' ? 'credit-icon' : 'debit-icon'}">
+                            <i class="fas fa-arrow-${txn.type === 'credit' ? 'down' : 'up'}"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">${txn.description}</div>
+                            <small class="text-muted">${txn.date}</small>
+                        </div>
+                    </div>
+                    <div class="fw-bold fs-5 ${txn.type === 'credit' ? 'text-success' : 'text-danger'}">
+                        ${txn.type === 'credit' ? '+' : '-'}R ${txn.amount.toFixed(2)}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Send money functionality
+        document.getElementById('sendMoneyBtn').addEventListener('click', () => {
+            const recipient = document.getElementById('recipient').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const description = document.getElementById('description').value;
+            const errorDiv = document.getElementById('transferError');
+
+            if (!recipient || !amount || !description) {
+                errorDiv.textContent = 'Please fill in all fields';
+                errorDiv.classList.remove('d-none');
+                return;
+            }
+
+            if (amount > currentUser.balance) {
+                errorDiv.textContent = 'Insufficient funds';
+                errorDiv.classList.remove('d-none');
+                return;
+            }
+
+            // Process transaction
+            currentUser.balance -= amount;
+            mockAPI.transactions.unshift({
+                id: mockAPI.transactions.length + 1,
+                type: 'debit',
+                amount: amount,
+                description: `Transfer to ${recipient} - ${description}`,
+                date: new Date().toISOString().split('T')[0]
+            });
+
+            // Show success message
+            errorDiv.classList.add('d-none');
+            document.getElementById('transferForm').classList.add('d-none');
+            document.getElementById('successMessage').classList.remove('d-none');
+
+            // Reset form
+            document.getElementById('recipient').value = '';
+            document.getElementById('amount').value = '';
+            document.getElementById('description').value = '';
+
+            // Update displays
+            updateBalance();
+            renderRecentTransactions();
+            renderAllTransactions();
+
+            // Return to home after 2 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').classList.add('d-none');
+                document.getElementById('transferForm').classList.remove('d-none');
+                showView('homeView');
+            }, 2000);
+        });
+
+        // Show different views
+        function showView(viewId) {
+            document.getElementById('homeView').classList.add('d-none');
+            document.getElementById('sendView').classList.add('d-none');
+            document.getElementById('historyView').classList.add('d-none');
+            document.getElementById(viewId).classList.remove('d-none');
+        }
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            currentUser = null;
+            document.getElementById('dashboardScreen').classList.add('d-none');
+            document.getElementById('loginScreen').classList.remove('d-none');
+            document.getElementById('accountNumber').value = '';
+            document.getElementById('pin').value = '';
+            showView('homeView');
+        });
+    </script>
+</body>
+</html>
